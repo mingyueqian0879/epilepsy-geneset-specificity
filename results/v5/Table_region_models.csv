@@ -1,0 +1,6 @@
+model,n_case,n_ctrl,genes_tested,deg,deg_rate,note
+M1_all_noCov,64,27,19999,11923,59.62,no covariate
+M2_all_tissue,64,27,19999,8575,42.88,covar: tissue
+M3_cortex_noCov,64,14,19999,12268,61.34,no covariate
+M4_cortex_tissue,64,14,19999,8866,44.33,covar: tissue
+M5_temporalOnly,64,4,19999,9436,47.18,no covariate

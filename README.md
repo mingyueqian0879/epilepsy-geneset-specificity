@@ -1,9 +1,17 @@
-# Specificity-testing gene-set associations in epilepsy transcriptomics
+# Detection limits of competitive gene-set tests
 
 Analysis code, parameter configurations and environment specifications for the
-manuscript *"Specificity-testing gene-set associations in epilepsy transcriptomics: a
-calibrated permutation pipeline and reporting standard"* (Briefings in Bioinformatics,
-Problem solving protocol).
+manuscript *"Detection limits of competitive gene-set tests: background
+differential-expression rate, threshold choice, and a minimum reporting standard"*
+(Bioinformatics, Original Paper).
+
+**v1.1.0 (28 November 2026).** This release adds the v5 analysis: the differential
+expression comparison across three methods, the minimum-detectable-enrichment (MDE)
+simulation, the null calibration, the gene-set analysis under the pre-specified
+method, the within-cohort threshold sweep, and `specTest` 0.1.1. The scripts are in
+`scripts/v5/`, the matching tables in `results/v5/`, and the mapping from manuscript
+sections to files is in [`docs/v5_map.md`](docs/v5_map.md). The earlier pipeline
+(scripts 01-120) is retained unchanged and documents the first submission.
 
 The pipeline tests whether a candidate gene set carries more differentially expressed
 genes than an expression-matched random set of genes — the specificity test that this
@@ -103,6 +111,13 @@ docs/           script index, output map, reproducibility notes
 Code released under the MIT licence — see [`LICENSE`](LICENSE). If you use this
 pipeline, please cite the manuscript (see [`CITATION.cff`](CITATION.cff)) and, where
 relevant, the archived release DOI.
+
+## Release history
+
+| Tag | Date | Manuscript | What changed |
+|---|---|---|---|
+| v1.0.0 | 2026-10-29 | Briefings in Bioinformatics, Problem solving protocol | first public release: field survey, four cohorts, expression-matched null, label permutation, spike-in, composition analysis |
+| v1.1.0 | 2026-11-28 | Bioinformatics, Original Paper | MDE derivation and simulation; DESeq2 as the pre-specified method; three-method comparison; within-cohort threshold sweep; `specTest` 0.1.1 with `threshold_sweep()` |
 
 ## Contact
 

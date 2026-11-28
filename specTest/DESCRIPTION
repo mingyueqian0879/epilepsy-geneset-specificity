@@ -1,0 +1,17 @@
+Package: specTest
+Type: Package
+Title: Specificity Testing and Minimum Detectable Enrichment for Gene-Set Analysis
+Version: 0.1.1
+Authors@R: person("Jin-Xing", "Lai", role = c("aut", "cre"), email = "laijinxing2008@163.com")
+Description: A small, dependency-light toolkit for testing whether a gene set
+    carries more differentially expressed genes than an expression-matched
+    null, and for reporting the minimum detectable enrichment (MDE) that the
+    design could have resolved. Provides an analytic MDE, a stratified
+    expression-matched permutation test, an analytic power curve, and a
+    one-call report that distinguishes an informative negative result from an
+    uninformative one, and an analytic threshold sweep.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Imports: stats
+Suggests: limma, edgeR, DESeq2
+RoxygenNote: 7.3.2

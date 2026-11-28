@@ -1,0 +1,5 @@
+cohort,method,genes,pi,n_sets,n_sig,max_Z,mde_abs_pp,mde_rel_pct
+GSE213488,DESeq2,14309,2.82,248,13,5.17,7.55,267
+GSE128300,DESeq2,19801,4.48,248,31,9.81,9.43,210
+GSE272142,DESeq2,17059,0.63,248,1,10.96,3.6,574
+GSE256068,limma-log2,19940,59.63,248,0,3.46,22.37,38
