@@ -24,6 +24,16 @@ the manuscript. The result tables they generate are in `results/v6/negative_cont
 4. `plot_negative_control.py <result_dir> <figure_out_dir>`
    Draws Fig. S1 from the tables written by step 2.
 
+5. `region_sensitivity.R <matrix.csv.gz> <gsm.txt> <symbol_map.csv> <outdir> [B]`
+   Repeats M1 and M3 on the 64 temporal cases and the 4 temporal controls (the only
+   region-matched subset), with the same random-panel control. Writes
+   `region_sensitivity.csv` and `region_null.csv`; the result is Table S10.
+
+6. `mde_validation.py <outdir>` and `plot_mde_validation.py <result_csv> <figure_outdir>`
+   Simulate sets of 100 genes with a shared latent factor and measure the power actually
+   achieved at the enrichment predicted by the independence formula. Writes
+   `mde_validation.csv` and Fig. S2; the result is Table S9.
+
 ## Notes
 
 - The deposited GSE256068 files contain log2 values, so limma on the deposited matrix is

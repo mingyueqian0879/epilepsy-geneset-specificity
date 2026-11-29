@@ -1,0 +1,2 @@
+"analysis","n_cases","n_controls","M1","M3","null_median","null_q025","null_q975","p"
+"region-matched subset (64 cases, 4 temporal controls)",64,4,9436,4470,5545.5,891.475,10255.675,0.378109452736318
