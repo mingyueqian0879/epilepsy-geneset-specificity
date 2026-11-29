@@ -7,9 +7,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from PIL import Image
 
-BASE = r"D:/Claude work/BIB_submission_20260923/11_Reassessment_20261128"
-RES = BASE + r"/v6_review/analysis/mde/mde_validation.csv"
-OUT = BASE + r"/v7/figures"
+# Usage: python plot_mde_validation.py <mde_validation.csv> <figure_out_dir>
+import sys
+RES = sys.argv[1] if len(sys.argv) > 1 else "results/v6/negative_control/mde_validation.csv"
+OUT = sys.argv[2] if len(sys.argv) > 2 else "figures"
 os.makedirs(OUT, exist_ok=True)
 
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8,

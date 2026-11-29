@@ -12,8 +12,9 @@ import numpy as np
 import pandas as pd
 from scipy.stats import norm
 
-BASE = r"D:/Claude work/BIB_submission_20260923/11_Reassessment_20261128"
-OUT = os.path.join(BASE, "v6_review", "analysis", "mde")
+# Usage: python mde_validation.py [outdir]
+import sys
+OUT = sys.argv[1] if len(sys.argv) > 1 else "results/v6/negative_control"
 os.makedirs(OUT, exist_ok=True)
 rng = np.random.default_rng(20261129)
 
