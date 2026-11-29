@@ -1,19 +1,40 @@
 cff-version: 1.2.0
-message: "If you use this pipeline, please cite the manuscript and the archived release."
-title: "Detection limits of competitive gene-set tests: background differential-expression rate, threshold choice, and a minimum reporting standard"
+message: "If you use this code or these result tables, please cite the manuscript and this release."
+title: "Strong expression axes absorb most differential expression in human epilepsy bulk transcriptomes"
 type: software
 authors:
-  - family-names: "TODO"
-    given-names: "TODO"
-    orcid: "https://orcid.org/0000-0000-0000-0000"
+  - family-names: "Lai"
+    given-names: "Jin-Xing"
+    orcid: "https://orcid.org/0009-0007-5271-1268"
+  - family-names: "Guan"
+    given-names: "Bao-Zhu"
+  - family-names: "Liu"
+    given-names: "Xiang-Hong"
+  - family-names: "Lai"
+    given-names: "Zhao-Hui"
+    orcid: "https://orcid.org/0000-0002-1170-4658"
 repository-code: "https://github.com/mingyueqian0879/epilepsy-geneset-specificity"
+url: "https://github.com/mingyueqian0879/epilepsy-geneset-specificity"
 license: MIT
-version: "1.1.0"
-date-released: "2026-11-28"
+version: "1.2.0"
+date-released: "2026-11-29"
+keywords:
+  - epilepsy
+  - transcriptomics
+  - gene-set enrichment
+  - cellular composition
+  - reproducibility
 preferred-citation:
   type: article
-  title: "Detection limits of competitive gene-set tests: background differential-expression rate, threshold choice, and a minimum reporting standard"
-  journal: "Bioinformatics"
+  title: "Strong expression axes absorb most differential expression in human epilepsy bulk transcriptomes"
   authors:
-    - family-names: "TODO"
-      given-names: "TODO"
+    - family-names: "Lai"
+      given-names: "Jin-Xing"
+    - family-names: "Guan"
+      given-names: "Bao-Zhu"
+    - family-names: "Liu"
+      given-names: "Xiang-Hong"
+    - family-names: "Lai"
+      given-names: "Zhao-Hui"
+  journal: "Molecular Neurobiology"
+  year: 2026

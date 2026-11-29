@@ -1,29 +1,22 @@
-# Detection limits of competitive gene-set tests
+# Strong expression axes in human epilepsy bulk transcriptomes
 
-Analysis code, parameter configurations and environment specifications for the
-manuscript *"Detection limits of competitive gene-set tests: background
-differential-expression rate, threshold choice, and a minimum reporting standard"*
-(Bioinformatics, Original Paper).
+Analysis code, result tables and environment specifications for the manuscript
+**"Strong expression axes absorb most differential expression in human epilepsy bulk
+transcriptomes"** (Molecular Neurobiology, 2026; submitted).
 
-**v1.1.0 (28 November 2026).** This release adds the v5 analysis: the differential
-expression comparison across three methods, the minimum-detectable-enrichment (MDE)
-simulation, the null calibration, the gene-set analysis under the pre-specified
-method, the within-cohort threshold sweep, and `specTest` 0.1.1. The scripts are in
-`scripts/v5/`, the matching tables in `results/v5/`, and the mapping from manuscript
-sections to files is in [`docs/v5_map.md`](docs/v5_map.md). The earlier pipeline
-(scripts 01-120) is retained unchanged and documents the first submission.
+The study asks how much of the differential expression between epileptogenic and control
+brain tissue is carried by a few strong expression axes rather than by a coherent
+pathway. It combines a four-model adjustment ladder in GSE256068 with a matched negative
+control in which the six cell-type scores are replaced by random expression-matched
+panels and by principal components.
 
-The pipeline tests whether a candidate gene set carries more differentially expressed
-genes than an expression-matched random set of genes — the specificity test that this
-work found reported by 9 of 576 surveyed epilepsy bioinformatics papers.
-
-## What this repository contains — and what it does not
+## What this repository contains
 
 | | |
 |---|---|
-| **Contains** | every analysis script (R and Python), the fixed random seed, permutation counts, thresholds, gene-set definitions, and the small result tables that back the manuscript's figures and supplementary tables |
-| **Does not contain** | the expression data. All input data are public and are downloaded by the scripts in `scripts/`; nothing here is patient-identifiable or access-restricted |
-| **Not applicable** | this study generated no new sequencing data, so no data-use agreement or controlled-access procedure applies |
+| Contains | every analysis script (R and Python), the random seeds, permutation counts, gene-set definitions, and the result tables behind the manuscript's figures and supplementary tables |
+| Does not contain | the expression data. All input data are public and downloaded by the scripts; nothing here is patient-identifiable or access-restricted |
+| Not applicable | no new sequencing data were generated, so no data-use agreement applies |
 
 ## Data sources
 
@@ -34,91 +27,43 @@ work found reported by 9 of 576 surveyed epilepsy bioinformatics papers.
 | GSE128300 | GEO | FCD / HS-epilepsy vs non-epilepsy (20/8) |
 | GSE272142 | GEO | temporal lobe epilepsy vs controls (6/6) |
 | MSigDB | v2024.1.Hs | 50 Hallmark sets, 186 KEGG legacy pathways |
-| GENCODE | v44 | Ensembl → HGNC symbol mapping |
-| PubMed | E-utilities, 22 Sep 2026 | the 576-paper field survey |
+| GENCODE | v44 | Ensembl to HGNC symbol mapping |
 
-See [`data/README.md`](data/README.md) for file names, expected locations and download
-instructions.
-
-## Requirements
-
-- **R 4.6.1** with `limma` 3.68.4 and `edgeR` 4.10.1
-- **Python 3.12** with pandas, numpy, scipy, matplotlib, python-docx, Pillow, pyliftover
-- ~8 GB RAM for the expression-matched permutation step
-
-Exact versions: [`environment/requirements.txt`](environment/requirements.txt),
-[`environment/R_packages.md`](environment/R_packages.md). Record your own with
-`Rscript environment/session_info.R`.
-
-## Quick start
-
-```bash
-git clone https://github.com/mingyueqian0879/epilepsy-geneset-specificity.git
-cd epilepsy-geneset-specificity
-
-export PROJECT_ROOT="$PWD"          # Windows PowerShell: $env:PROJECT_ROOT = (Get-Location).Path
-
-Rscript environment/session_info.R  # writes environment/sessionInfo.txt
-```
-
-Then, in this order (each step writes into `out/`):
-
-```bash
-Rscript scripts/32_core_analysis.R      # 248 gene sets x 4 cohorts, 2,000 permutations  (~40 min)
-Rscript scripts/35b_labelperm_fast.R    # label permutation, 200 per cohort               (~30 min)
-Rscript scripts/36_cell_composition.R   # cell-composition adjustment
-python  scripts/33_field_survey.py      # the 576-paper literature survey
-Rscript scripts/62_spikein_fixed.R      # spiked-in simulation (7 magnitudes x 30 replicates)
-Rscript scripts/63_method_compare.R     # camera / fry / hypergeometric comparison
-Rscript scripts/115_model_ladder.R      # four-model adjustment ladder (Table S12)
-```
-
-Everything is deterministic given `set.seed(20260922)`.
-
-## How the manuscript maps onto the code
-
-| Manuscript item | Script(s) | Output |
-|---|---|---|
-| Figure 1; Table S3 | `33_field_survey.py` | `out/field_survey_papers.json` |
-| Figure 2A, Table 1, Table S1 | `32_core_analysis.R`, `35b_labelperm_fast.R`, `105_sample_audit.py` | `out/specificity_matrix.csv`, `out/label_permutation_200perm.csv` |
-| Figure 2B (patient-level PCA) | `113_sample_level_figure.py`, `114_fig2_with_samples.py` | `out/sample_meta.json` |
-| Figure 2C-E; Figures 3, 4 | `34_analyze_matrix.py`, `37_figures.py`, `38_figures2.py`, `39_fig5_redo.py`, `40_fig8_suppl.py` | `figures/` |
-| Table 2; Table S2; Table S9 | `32_core_analysis.R`, `34_analyze_matrix.py` | `out/specificity_matrix.csv` |
-| Table 3 | `32_core_analysis.R`, `65_recompute_tables.py` | `out/specificity_matrix.csv` |
-| Figure 5; Table S10 | `60_spikein.R`, `62_spikein_fixed.R` | `out/spikein_simulation_corrected.csv` |
-| Figure 4A-B; Table S4 | `36_cell_composition.R`, `117_rebuild_cellcomp.R` | `out/cell_composition_analysis.csv` |
-| Table S11, S11b | `63_method_compare.R`, `64_camera_check.py` | `out/method_comparison.csv` |
-| Table S7 (power) | `58_suppl_S7.py` | `out/` |
-| Table S8 (MDE) | `55_mde.py` | `out/` |
-| Table S12 (model ladder) | `115_model_ladder.R`, `116_ladder_symbol_frame.R` | `out/` |
-| six-item reporting standard (Figure 6) | `57_fig7_v2.py` | `figures/` |
-
-Full index of all scripts: [`docs/script_index.md`](docs/script_index.md).
-Output-to-manuscript map: [`docs/outputs_map.md`](docs/outputs_map.md).
-
-## Repository layout
+## Layout
 
 ```
-scripts/        all analysis scripts, numbered in execution order
-results/        small result tables that back the manuscript (regenerated by the scripts)
-data/           download instructions and expected file names (no data committed)
-environment/    R/Python version specifications
-docs/           script index, output map, reproducibility notes
+scripts/                numbered analysis scripts (see docs/script_index.md)
+scripts/v6_negative_control/   composition ladder, negative controls, symbol alignment
+results/v6/             model ladder, residual gene lists, negative-control results
+results/v5/             threshold sweep, method comparison, replication audit
+specTest/               R package specTest 0.1.1 (minimum detectable enrichment)
+docs/                   section-to-script maps (v5_map.md, v6_map.md)
 ```
 
-## Licence and citation
+## Reproducing the main results
 
-Code released under the MIT licence — see [`LICENSE`](LICENSE). If you use this
-pipeline, please cite the manuscript (see [`CITATION.cff`](CITATION.cff)) and, where
-relevant, the archived release DOI.
+1. Download the four GEO series and the MSigDB v2024.1.Hs collections.
+2. `scripts/115_model_ladder.R` fits the four nested models in GSE256068.
+3. `scripts/v6_negative_control/negative_control.R` refits M3 and M4 with random
+   expression-matched panels (200 draws) and with six principal components, and reports
+   mean per-gene R². Gene-wise z-scores are computed within each compared subset, which
+   is the convention that reproduces the counts in Table 2 of the manuscript.
+4. `scripts/v6_negative_control/check_scaling.R` reproduces the ladder under both
+   z-scoring conventions (within subset, and across all 162 samples).
+5. `scripts/v6_negative_control/plot_negative_control.py` draws Fig. S1.
 
-## Release history
+Result tables for steps 3 to 5 are in `results/v6/negative_control/`.
 
-| Tag | Date | Manuscript | What changed |
-|---|---|---|---|
-| v1.0.0 | 2026-10-29 | Briefings in Bioinformatics, Problem solving protocol | first public release: field survey, four cohorts, expression-matched null, label permutation, spike-in, composition analysis |
-| v1.1.0 | 2026-11-28 | Bioinformatics, Original Paper | MDE derivation and simulation; DESeq2 as the pre-specified method; three-method comparison; within-cohort threshold sweep; `specTest` 0.1.1 with `threshold_sweep()` |
+## Environment
 
-## Contact
+R 4.6.1 with limma, edgeR, org.Hs.eg.db; Python 3.12 with pandas, numpy, scipy,
+matplotlib, python-docx. Fixed seed 20261129 for all random draws.
 
-Corresponding author: *to be completed in the title page of the manuscript.*
+## Citation
+
+If you use this code, please cite the manuscript and this release. Metadata are in
+[`CITATION.cff`](CITATION.cff).
+
+## License
+
+MIT. See [`LICENSE`](LICENSE).

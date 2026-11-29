@@ -1,0 +1,7 @@
+"covariate","mean_R2"
+"group only",0.130375220827555
+"group + tissue",0.223420581358215
+"group + cell scores",0.426528643134216
+"group + tissue + cell scores",0.46064867432099
+"group + six random scores",0.394060085787745
+"group + six principal components",0.536922328629169
